@@ -1,0 +1,71 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    margin: 0;
+    padding: 20px;
+    color: #111111;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h1, h2 {
+    margin-top: 0;
+}
+
+.panel,
+.info-box,
+.message {
+    border: 1px solid #bdbdbd;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: #fafafa;
+}
+
+.form-row {
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input,
+select,
+textarea,
+button {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+    border: 1px solid #9e9e9e;
+    padding: 10px;
+    background: #ffffff;
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+    font-family: Consolas, monospace;
+}
+
+button {
+    cursor: pointer;
+}
+
+.button-row {
+    margin-top: 10px;
+}
+
+.success {
+    background: #f3fff3;
+    border-color: #7da87d;
+}
+
+.error {
+    background: #fff3f3;
+    border-color: #c47b7b;
+}
