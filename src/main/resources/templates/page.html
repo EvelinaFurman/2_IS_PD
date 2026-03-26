@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="lt" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>AES sifravimo sistema</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>AES sifravimo ir desifravimo sistema</h1>
+
+    <div class="info-box">
+        <h2>Trumpai apie AES</h2>
+        <p>
+            AES yra simetrinis algoritmas, kuris naudoja ta pati rakta sifravimui ir desifravimui.
+            Programa leidzia pasirinkti ECB, CBC arba CFB moda ir 128, 192 arba 256 bitu rakta.
+        </p>
+        <p>
+            ECB sifruoja kiekviena bloka atskirai. CBC ir CFB naudoja papildoma IV(inicializavimo vektoriaus) reiksme,
+            todel tas pats tekstas gali duoti skirtinga sifroteksta.
+        </p>
+        <p>
+            Didesnis rakto ilgis reiskia daugiau galimu kombinaciju, todel 256 bitu raktas yra stipresnis uz 128 bitu.
+        </p>
+        <p th:text="${keyExplanation}"></p>
+    </div>
+
+    <div th:if="${successMessage}" class="message success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="message error" th:text="${errorMessage}"></div>
+
+    <form th:action="@{/process}" th:object="${cipherRequest}" method="post" enctype="multipart/form-data" class="panel">
+        <div class="form-row">
+            <label for="operationType">Operacija</label>
+            <select id="operationType" th:field="*{operationType}">
+                <option th:each="operation : ${operations}" th:value="${operation}" th:text="${operation}"></option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label for="mode">Sifravimo moda</label>
+            <select id="mode" th:field="*{mode}">
+                <option th:each="modeValue : ${modes}" th:value="${modeValue}" th:text="${modeValue.description}"></option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label for="keyLength">Rakto ilgis</label>
+            <select id="keyLength" th:field="*{keyLength}">
+                <option th:each="length : ${keyLengths}" th:value="${length}" th:text="${length + ' bitu'}"></option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label for="key">Slaptas raktas</label>
+            <input id="key" type="password" th:field="*{key}" placeholder="Iveskite rakta">
+        </div>
+
+        <div class="form-row">
+            <label for="text">Tekstas</label>
+            <textarea id="text" th:field="*{text}" placeholder="Sifravimui iveskite paprasta teksta. Desifravimui iveskite sifroteksta arba ikelkite .txt faila."></textarea>
+        </div>
+
+        <div class="form-row">
+            <label for="inputFile">Arba pasirinkite .txt faila</label>
+            <input id="inputFile" type="file" name="inputFile" accept=".txt">
+        </div>
+
+        <div class="button-row">
+            <button type="submit">Vykdyti</button>
+        </div>
+    </form>
+
+    <div class="panel">
+        <h2>Rezultatas</h2>
+        <textarea readonly th:text="${result}"></textarea>
+    </div>
+
+    <form th:action="@{/save}" th:object="${cipherRequest}" method="post" class="panel">
+        <h2>Issaugoti rezultata i faila</h2>
+
+        <div class="form-row">
+            <label for="fileName">Failo vardas</label>
+            <input id="fileName" type="text" th:field="*{fileName}" placeholder="pvz mano_sifras">
+        </div>
+
+        <input type="hidden" name="mode" th:value="*{mode}">
+        <input type="hidden" name="keyLength" th:value="*{keyLength}">
+        <input type="hidden" name="operationType" th:value="*{operationType}">
+        <input type="hidden" name="key" th:value="*{key}">
+        <input type="hidden" name="text" th:value="${result}">
+
+        <div class="button-row">
+            <button type="submit">Issaugoti i .txt</button>
+        </div>
+    </form>
+
+    <div class="info-box">
+        <h2>Naudojimo pastaba</h2>
+        <p>
+            Jei naudojate CBC arba CFB moda, programa prie sifroteksto prideda IV reiksme tokiu formatu:
+            <strong>IV:DUOMENYS</strong>. Desifravimui reikia viso issaugoto teksto.
+        </p>
+    </div>
+</div>
+</body>
+</html>

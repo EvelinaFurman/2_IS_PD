@@ -8,7 +8,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
+
 
 
 @Service
@@ -19,7 +19,10 @@ public class FileService {
     public FileService() {
         File folder = new File(UPLOAD_FOLDER);
         if (!folder.exists()) {
-            folder.mkdirs();
+            boolean created = folder.mkdirs();
+            if (!created) {
+                throw new RuntimeException("Nepavyko sukurti aplanko: " + UPLOAD_FOLDER);
+            }
         }
     }
 
