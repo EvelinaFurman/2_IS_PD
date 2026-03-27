@@ -33,7 +33,7 @@ public class FileService {
 
         fileName = fileName.replaceAll("[^a-zA-Z0-9-_]", "_");
 
-        Path path = Paths.get("my_files", fileName + ".txt");
+        Path path = Paths.get(UPLOAD_FOLDER, fileName + ".txt");
         Files.writeString(path, content == null ? "" : content);
 
         return path.toString();

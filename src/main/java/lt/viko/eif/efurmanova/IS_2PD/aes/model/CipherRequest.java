@@ -1,10 +1,10 @@
 package lt.viko.eif.efurmanova.IS_2PD.aes.model;
 
 public class CipherRequest {
-    protected Mode mode = Mode.ECB;
-    protected int keyLength = 128;
-    protected OperationType operationType = OperationType.ENCRYPT;
-    protected String fileName = "cipher_result";
+    private Mode mode = Mode.ECB;
+    private int keyLength = 128;
+    private OperationType operationType = OperationType.ENCRYPT;
+    private String fileName = "cipher_result";
     private String text;
     private String key;
 
